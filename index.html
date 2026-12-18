@@ -1,56 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MediShip</title>
-    <link rel="stylesheet" href="pop.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="OIP.jpeg">
-</head>
-<body>
-    <div class="navbar">
-        <div class="logo">
-            <a href="#" style="font-size: 26px; font-weight: bold;">MediShip</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>MediShip · Prescription workspace</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <div id="workspace">
+      <header>
+        <div class="wrap row">
+          <div class="brand">
+            <img src="./logo.svg" width="36" alt="" />Medi<span>Ship</span>
+          </div>
+          <nav>
+            <button id="home" class="active">
+              <i data-i="clipboard-plus"></i>Prescription</button
+            ><button id="favorites"><i data-i="star"></i>Favorites</button
+            ><button id="templates"><i data-i="files"></i>Templates</button>
+          </nav>
+          <div class="row end">
+            <button
+              id="help"
+              aria-label="Help and keyboard shortcuts"
+              title="Help and keyboard shortcuts"
+            >
+              <i data-i="circle-help"></i></button
+            ><button id="settings" aria-label="Settings" title="Settings">
+              <i data-i="settings"></i></button
+            ><button id="profile" aria-label="Doctor profile">
+              <span class="avatar"><i data-i="stethoscope"></i></span
+              ><span id="profileName">Doctor profile</span
+              ><i data-i="chevron-down"></i>
+            </button>
+          </div>
         </div>
-        <div class="links">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="#">Blogs</a>
+      </header>
+      <main class="wrap">
+        <div class="row title">
+          <h1>New prescription</h1>
+          <span id="status" role="status">Draft</span
+          ><span id="offline" role="status"></span>
+          <div class="row end">
+            <label class="date"
+              ><span>Consultation date</span
+              ><input
+                id="date"
+                required
+                autocomplete="off"
+                type="date"
+                aria-label="Consultation date"
+                aria-describedby="dateError" /><span
+                class="error"
+                id="dateError"
+              ></span></label
+            ><button class="outline" id="reset">
+              <i data-i="rotate-ccw"></i>Start new
+            </button>
+          </div>
         </div>
-        <button class="login-btn" type="button" id="loginBtn">Login / Sign Up</button>
-        <div id="loginModal" class="modal">
-            <div class="modal-content">
-                <span class="close">&times;</span>
-                <h2>Login</h2>
-                <form id="loginForm">
-                    <label for="username" aria-placeholder="username">Username:</label>
-                    <input type="text" id="username" name="username" placeholder="username" required><br><br>
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" placeholder="Password "required><br><br>
-                    <button type="submit">Submit</button>
-                </form>
+        <section class="card patient">
+          <div class="row">
+            <h2><i data-i="user-round"></i>Patient information</h2>
+            <button
+              id="expand"
+              aria-controls="extra"
+              class="link end"
+              aria-expanded="false"
+            >
+              More details<i data-i="chevron-down"></i>
+            </button>
+          </div>
+          <div id="basic" class="grid"></div>
+          <div id="allergyBox" hidden></div>
+          <div id="extra" class="grid" hidden></div>
+        </section>
+        <div class="columns">
+          <section class="card" id="catalog">
+            <div class="row">
+              <h2><i data-i="pill"></i>Medicine catalog</h2>
+              <button id="source" class="end" title="Search source settings">
+                <span class="dot"></span
+                ><span id="sourceText">Local catalog</span
+                ><i data-i="chevron-down"></i>
+              </button>
             </div>
+            <div class="row tools">
+              <div class="search">
+                <i data-i="search"></i
+                ><input
+                  id="query"
+                  type="search"
+                  autocomplete="off"
+                  aria-label="Search medicines"
+                  placeholder="Search medicines"
+                  role="combobox"
+                  aria-haspopup="grid"
+                  aria-expanded="false"
+                  aria-controls="results"
+                  aria-autocomplete="list"
+                  maxlength="80"
+                /><kbd>Ctrl K</kbd>
+              </div>
+              <button class="outline" id="filters">
+                <i data-i="sliders-horizontal"></i>Filters
+              </button>
+            </div>
+            <div id="chips" class="row"></div>
+            <div class="row summary">
+              <span id="total" role="status"></span
+              ><label class="end"
+                >Sort by
+                <select id="sort">
+                  <option>Relevance</option>
+                  <option>A–Z</option>
+                  <option>Favorites first</option>
+                </select></label
+              >
+            </div>
+            <div id="feedback" role="status"></div>
+            <div id="results" role="grid" aria-label="Medicines" hidden></div>
+            <div id="resultActions"></div>
+          </section>
+          <aside class="card" id="current">
+            <div class="row">
+              <h2>
+                <i data-i="clipboard-plus"></i>Current prescription
+                <span id="count">0</span>
+              </h2>
+              <button id="preview" aria-pressed="false" class="link end">
+                <i data-i="eye"></i>Preview
+              </button>
+            </div>
+            <div id="panel"><div id="items"></div></div>
+            <div id="undo"></div>
+            <div id="alerts" role="alert"></div>
+            <details id="adviceBox">
+              <summary>
+                <i data-i="notebook-pen"></i>Additional advice &amp; follow-up<i
+                  class="end"
+                  data-i="chevron-down"
+                ></i>
+              </summary>
+              <div id="extras"></div>
+            </details>
+            <button class="primary" id="review">
+              Review prescription<i data-i="arrow-right"></i>
+            </button>
+            <button id="privacy">
+              <i data-i="shield-check"></i>Patient data stays in this tab
+            </button>
+          </aside>
         </div>
-        
-        
-        
+        <footer class="row">
+          <a href="./about.html" target="_blank" rel="noopener"
+            >About MediShip</a
+          ><a href="./contact.html" target="_blank" rel="noopener">Contact</a
+          ><button id="shortcuts" class="end">
+            <i data-i="keyboard"></i>Shortcuts
+          </button>
+        </footer>
+      </main>
     </div>
-
-    <div class="content">
-        <h1>MediShip</h1>
-        <p>Your Health, Our Priority</p>
-        <div class="button-container">
-             <a href="https://bc62-2405-201-4016-2849-3034-46d5-50d8-f607.ngrok-free.app/" target="_blank" rel="noopener noreferrer">
-            <button>Create Prescription ➔</button>
-        </a>
-        </div>
+    <div id="mobile">
+      <button id="browse">Catalog</button
+      ><button id="jump" class="primary">Prescription (0)</button>
     </div>
-
-    <div class="image-container">
-        <img src="img.png" alt="Healthcare professionals">
-    </div>
-    <script src="script.js"></script>
-</body>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="row">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" class="end" aria-label="Close">
+          <i data-i="x"></i>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+    <article class="paper" id="print"></article>
+  </body>
 </html>

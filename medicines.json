@@ -1,0 +1,165 @@
+{
+  "updated": "2026-12-18",
+  "products": [
+    {
+      "rxcui": "198440",
+      "name": "acetaminophen 500 MG Oral Tablet"
+    },
+    {
+      "rxcui": "308191",
+      "name": "amoxicillin 500 MG Oral Capsule"
+    },
+    {
+      "rxcui": "1014678",
+      "name": "cetirizine hydrochloride 10 MG Oral Tablet"
+    },
+    {
+      "rxcui": "861007",
+      "name": "metformin hydrochloride 500 MG Oral Tablet"
+    },
+    {
+      "rxcui": "310965",
+      "name": "ibuprofen 200 MG Oral Tablet"
+    },
+    {
+      "rxcui": "198051",
+      "name": "omeprazole 20 MG Delayed Release Oral Capsule"
+    },
+    {
+      "rxcui": "245314",
+      "name": "albuterol 5 MG/ML Inhalation Solution"
+    },
+    {
+      "rxcui": "197361",
+      "name": "amlodipine 5 MG Oral Tablet"
+    },
+    {
+      "rxcui": "209459",
+      "name": "acetaminophen 500 MG Oral Tablet [Tylenol]"
+    },
+    {
+      "rxcui": "308182",
+      "name": "amoxicillin 250 MG Oral Capsule"
+    },
+    {
+      "rxcui": "562508",
+      "name": "amoxicillin 875 MG / clavulanate 125 MG Oral Tablet"
+    },
+    {
+      "rxcui": "1020026",
+      "name": "cetirizine hydrochloride 10 MG Oral Tablet [Zyrtec]"
+    },
+    {
+      "rxcui": "1014673",
+      "name": "cetirizine hydrochloride 1 MG/ML Oral Solution"
+    },
+    {
+      "rxcui": "104906",
+      "name": "acetaminophen 24 MG/ML Oral Solution"
+    },
+    {
+      "rxcui": "141963",
+      "name": "azithromycin 40 MG/ML Oral Suspension"
+    },
+    {
+      "rxcui": "1668238",
+      "name": "azithromycin 500 MG Injection"
+    },
+    {
+      "rxcui": "106258",
+      "name": "hydrocortisone 10 MG/ML Topical Cream"
+    },
+    {
+      "rxcui": "106346",
+      "name": "mupirocin 0.02 MG/MG Topical Ointment"
+    },
+    {
+      "rxcui": "855633",
+      "name": "diclofenac sodium 0.01 MG/MG Topical Gel"
+    },
+    {
+      "rxcui": "197531",
+      "name": "clotrimazole 10 MG/ML Topical Lotion"
+    },
+    {
+      "rxcui": "312075",
+      "name": "ofloxacin 3 MG/ML Ophthalmic Solution"
+    },
+    {
+      "rxcui": "242446",
+      "name": "ofloxacin 3 MG/ML Otic Solution"
+    },
+    {
+      "rxcui": "1797907",
+      "name": "fluticasone propionate 0.05 MG/ACTUAT Metered Dose Nasal Spray"
+    },
+    {
+      "rxcui": "1649560",
+      "name": "200 ACTUAT albuterol 0.09 MG/ACTUAT Dry Powder Inhaler"
+    },
+    {
+      "rxcui": "1012994",
+      "name": "lidocaine hydrochloride 0.04 MG/MG Medicated Patch"
+    },
+    {
+      "rxcui": "198509",
+      "name": "bisacodyl 10 MG Rectal Suppository"
+    },
+    {
+      "rxcui": "876193",
+      "name": "polyethylene glycol 3350 17000 MG Powder for Oral Solution"
+    },
+    {
+      "rxcui": "2178755",
+      "name": "acetaminophen 160 MG Oral Powder"
+    },
+    {
+      "rxcui": "153008",
+      "name": "ibuprofen 200 MG Oral Tablet [Advil]"
+    },
+    {
+      "rxcui": "311372",
+      "name": "loratadine 10 MG Oral Tablet"
+    },
+    {
+      "rxcui": "212542",
+      "name": "amlodipine 2.5 MG Oral Tablet [Norvasc]"
+    },
+    {
+      "rxcui": "105260",
+      "name": "azithromycin 40 MG/ML Oral Suspension [Zithromax]"
+    },
+    {
+      "rxcui": "259255",
+      "name": "atorvastatin 80 MG Oral Tablet"
+    },
+    {
+      "rxcui": "103954",
+      "name": "aspirin 75 MG Delayed Release Oral Tablet"
+    },
+    {
+      "rxcui": "2184120",
+      "name": "amlodipine 1 MG/ML Oral Suspension"
+    },
+    {
+      "rxcui": "1049535",
+      "name": "clotrimazole 0.01 MG/MG Topical Gel"
+    },
+    {
+      "rxcui": "207212",
+      "name": "omeprazole 20 MG Delayed Release Oral Capsule [Prilosec]"
+    },
+    {
+      "rxcui": "1738139",
+      "name": "acetaminophen 325 MG Oral Capsule [Tylenol]"
+    },
+    {
+      "rxcui": "860977",
+      "name": "24 HR metformin hydrochloride 500 MG Extended Release Oral Tablet [Glucophage]"
+    },
+    {
+      "rxcui": "755476",
+      "name": "loratadine 1 MG/ML Oral Solution [Claritin]"
+    }
+  ]
+}
