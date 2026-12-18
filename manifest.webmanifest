@@ -1,0 +1,10 @@
+{
+  "name": "MediShip Prescription Workspace",
+  "short_name": "MediShip",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#2362e8",
+  "background_color": "#f5f8fc",
+  "icons": [{ "src": "./logo.svg", "type": "image/svg+xml", "sizes": "any" }]
+}
