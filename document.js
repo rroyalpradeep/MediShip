@@ -1,5 +1,6 @@
 import coverage from "./vendor/coverage.js";
 import { directions } from "./clinical.js";
+export const DEMO_NOTICE = "DEMO ONLY. FICTIONAL DATA. NOT FOR PATIENT CARE.";
 export const escape = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -77,7 +78,9 @@ export function printRules(doc) {
     paper +
     ';margin:16mm;@top-left{content:"' +
     doc.id +
-    '";font:9pt sans-serif}} @page:first{@top-left{content:none}}'
+    '";font:9pt sans-serif}@bottom-left{content:"' +
+    DEMO_NOTICE +
+    '";font:bold 8pt sans-serif}} @page:first{@top-left{content:none}}'
   );
 }
 function compact([title, ...body]) {
@@ -86,6 +89,9 @@ function compact([title, ...body]) {
 }
 export function preview(doc) {
   return (
+    '<p class="document-demo-notice">' +
+    DEMO_NOTICE +
+    "</p>" +
     (doc.logo ? '<img alt="Clinic logo" src="' + escape(doc.logo) + '">' : "") +
     doc.sections
       .map(
@@ -141,6 +147,12 @@ export async function pdf(doc) {
     ],
   }));
   if (doc.logo) content.unshift({ image: doc.logo, fit: [100, 50] });
+  content.unshift({
+    text: DEMO_NOTICE,
+    fontSize: 11,
+    bold: true,
+    margin: [0, 0, 0, 8],
+  });
   const file = window.pdfMake.createPdf({
     pageSize: doc.paper,
     pageMargins: [46, 60, 46, 55],
@@ -154,10 +166,16 @@ export async function pdf(doc) {
             fontSize: 9,
           },
     footer: (n, total) => ({
-      text: doc.id + "     |     " + n + " / " + total,
-      alignment: "right",
-      margin: [0, 16, 46, 0],
-      fontSize: 9,
+      columns: [
+        { text: DEMO_NOTICE, bold: true, fontSize: 8, width: "*" },
+        {
+          text: doc.id + "     |     " + n + " / " + total,
+          alignment: "right",
+          fontSize: 9,
+          width: "auto",
+        },
+      ],
+      margin: [46, 16, 46, 0],
     }),
     content,
   });

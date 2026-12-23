@@ -1,6 +1,6 @@
 // Only exact static URLs in this project's scope are eligible for offline use.
 const prefix = "mediship-" + self.registration.scope + "-";
-const version = prefix + "v2";
+const version = prefix + "v3";
 const files = [
   "./",
   "index.html",
