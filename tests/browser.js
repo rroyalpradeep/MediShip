@@ -32,6 +32,10 @@ try {
   const url = "http://127.0.0.1:8421/MediShip/";
   await p.goto(url);
   await p.waitForSelector(".medicine");
+  assert.match(
+    await p.innerText(".demo-notice"),
+    /DEMO ONLY\. FICTIONAL DATA\. NOT FOR PATIENT CARE\./,
+  );
   await p.waitForFunction(
     () => navigator.serviceWorker.controller !== null,
     null,
@@ -175,6 +179,10 @@ try {
     await click("#finalize");
   }
   async function download(filename) {
+    assert.match(
+      await p.innerText("#content .paper"),
+      /DEMO ONLY\. FICTIONAL DATA\. NOT FOR PATIENT CARE\./,
+    );
     await writeFile(
       "/tmp/" + filename + "-preview.txt",
       await p.innerText("#content .paper"),

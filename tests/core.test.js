@@ -21,7 +21,7 @@ import {
   directions,
   template,
 } from "../clinical.js";
-import { documentData, preview } from "../document.js";
+import { DEMO_NOTICE, documentData, preview, printRules } from "../document.js";
 const rows = data.products.map((r) => product(r, data.updated));
 const med = rows[0],
   line = {
@@ -166,6 +166,23 @@ test("references, escaping and template privacy", () => {
   assert(!html.includes("<img"));
   assert(!html.includes("PRIVATE"));
   assert(html.includes("DRAFT"));
+});
+test("draft and reviewed document previews and all printed pages carry a demo notice", () => {
+  for (const reviewed of [false, true]) {
+    const doc = documentData(
+      { patient: "Fictional Test" },
+      {},
+      [],
+      reference(),
+      reviewed,
+    );
+    assert(
+      preview(doc).startsWith('<p class="document-demo-notice">' + DEMO_NOTICE),
+    );
+    assert(
+      printRules(doc).includes('@bottom-left{content:"' + DEMO_NOTICE + '"'),
+    );
+  }
 });
 test("age inconsistency and unknown units block review", () => {
   assert(

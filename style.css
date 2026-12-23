@@ -738,6 +738,13 @@ dialog::backdrop {
   max-width: 120px;
   max-height: 65px;
 }
+.demo-notice {
+  font-weight: 700;
+}
+.document-demo-notice {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
 .paper section {
   padding: 10px 0;
   border-bottom: 1px solid #dfe4ec;
@@ -1034,7 +1041,7 @@ dialog::backdrop {
     font-size: 11pt;
   }
   body:not(.reviewed):before {
-    content: "Review and confirm before printing.";
+    content: "DEMO ONLY. FICTIONAL DATA. NOT FOR PATIENT CARE. Review and confirm before printing.";
   }
   .paper section.long {
     break-inside: auto;

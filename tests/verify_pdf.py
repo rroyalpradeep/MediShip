@@ -23,6 +23,7 @@ for name, preview, lines in [
         reference = re.search(r"RX-\d{4}-[A-Z0-9]+", body).group()
         for index, page in enumerate(document, 1):
             text = page.get_text()
+            assert "DEMO ONLY. FICTIONAL DATA. NOT FOR PATIENT CARE." in text, (name, index)
             assert reference in text, (name, index)
             assert f"{index} / {len(document)}" in text, (name, index)
             if name == "long":
